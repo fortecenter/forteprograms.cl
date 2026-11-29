@@ -2046,10 +2046,87 @@
     .recurso-card { padding: 24px 20px; }
   }
 
+
+  @media (max-width: 640px) { .sticky-nav-links { display: none; } .sticky-nav-logo { white-space: nowrap; } }
+
+  /* ── MENÚ DESPLEGABLE ── */
+  .menu-btn {
+    position: fixed; top: 8px; left: 12px; z-index: 1002;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(44,45,53,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(184,150,10,0.35); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0;
+    transition: border-color .2s, background .2s;
+  }
+  .menu-btn:hover { border-color: var(--amber); }
+  .menu-btn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--amber); transition: transform .3s, opacity .2s; }
+  .menu-btn.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity: 0; }
+  .menu-btn.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .sticky-nav { padding-left: 62px !important; }
+  .menu-overlay {
+    position: fixed; inset: 0; z-index: 1000; background: rgba(20,21,26,0.6);
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .menu-panel {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 1001;
+    width: min(320px, 86vw); background: #26272e;
+    border-right: 1px solid rgba(184,150,10,0.2);
+    transform: translateX(-100%); transition: transform .35s cubic-bezier(.25,.8,.25,1);
+    display: flex; flex-direction: column; padding: 68px 24px 28px; overflow-y: auto;
+  }
+  .menu-panel.open { transform: translateX(0); }
+  .menu-label {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px;
+  }
+  .menu-list { list-style: none; margin: 0 0 24px; padding: 0; }
+  .menu-list a {
+    display: flex; align-items: baseline; gap: 14px; padding: 13px 0;
+    border-bottom: 1px solid rgba(244,241,236,0.07); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--stone); transition: color .2s, padding-left .2s;
+  }
+  .menu-list a:hover { color: var(--amber); padding-left: 4px; }
+  .menu-list a .mn { font-size: 12px; color: rgba(184,150,10,0.7); min-width: 18px; }
+  .menu-list a.sub { font-size: 16px; color: rgba(244,241,236,0.6); padding-left: 32px; }
+  .menu-list a.sub:hover { padding-left: 36px; }
+  .menu-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+  .menu-cta {
+    display: block; text-align: center; padding: 13px; border-radius: 8px; text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .menu-cta.primary { background: var(--amber); color: var(--graphite); }
+  .menu-cta.ghost { border: 1px solid rgba(184,150,10,0.4); color: var(--amber); }
+  body.menu-open { overflow: hidden; }
 </style>
 </head>
 <body id="top">
 <div id="progress-bar"></div>
+<!-- MENÚ DESPLEGABLE -->
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu(false)"></div>
+<aside class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-label">Navegación</div>
+  <ul class="menu-list">
+    <li><a href="#top" onclick="toggleMenu(false)"><span class="mn">01</span>Inicio</a></li>
+    <li><a href="#para-quien" onclick="menuTab('tab-perfil')"><span class="mn">02</span>Encuentra tu programa</a></li>
+    <li><a href="#para-quien" class="sub" onclick="menuTab('tab-comparador')">Comparador de programas</a></li>
+    <li><a href="forte-quiz.html" class="sub">Haz el quiz</a></li>
+    <li><a href="#como-funciona" onclick="toggleMenu(false)"><span class="mn">03</span>Cómo funciona</a></li>
+    <li><a href="#programs" onclick="toggleMenu(false)"><span class="mn">04</span>Programas</a></li>
+    <li><a href="#recursos" onclick="toggleMenu(false)"><span class="mn">05</span>Recursos digitales</a></li>
+    <li><a href="#testimonials" onclick="toggleMenu(false)"><span class="mn">06</span>Testimonios</a></li>
+    <li><a href="#coach" onclick="toggleMenu(false)"><span class="mn">07</span>Tu coach</a></li>
+    <li><a href="#faq" onclick="toggleMenu(false)"><span class="mn">08</span>Preguntas frecuentes</a></li>
+  </ul>
+  <div class="menu-foot">
+    <a class="menu-cta primary" href="#programs" onclick="toggleMenu(false)">Ver programas</a>
+    <a class="menu-cta ghost" href="https://wa.me/56956445332" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</aside>
+
 <nav class="sticky-nav" id="sticky-nav">
   <a class="sticky-nav-logo" href="#top">FORTE Programs</a>
   <ul class="sticky-nav-links">
@@ -2206,25 +2283,6 @@
         </table>
       </div>
 
-    <!-- FIRST 5K -->
-    <div class="recurso-card">
-      <div class="recurso-badge">📖 Ebook</div>
-      <div class="recurso-name">First 5K</div>
-      <div class="recurso-tagline">De cero a tus primeros 5 kilómetros.</div>
-      <p class="recurso-desc">Un programa de running de 10 semanas, diseñado para quienes quieren comenzar a correr de forma progresiva, segura y estructurada. No importa qué tan rápido corras. Lo importante es comenzar, progresar y conquistar tus primeros 5K.</p>
-      <div class="recurso-divider"></div>
-      <ul class="recurso-includes">
-        <li>Sesiones de trote y caminata progresivas semana a semana</li>
-        <li>Entrenamiento complementario de fuerza</li>
-        <li>Evaluaciones para medir tu progreso</li>
-        <li>Planificación clara: sabes exactamente qué hacer cada día</li>
-      </ul>
-      <div class="recurso-price-row">
-        <div class="recurso-price">$9.990</div>
-        <div class="recurso-price-note">Pago único<br>Descarga inmediata</div>
-      </div>
-      <a class="recurso-btn" href="https://www.flow.cl/btn.php?token=ma48b5c3ad00e7dc34be53d1b9fb9eeb0bf85434" target="_blank" rel="noopener">Comprar Ahora →</a>
-    </div>
 
   </div>
 </section>
@@ -2800,6 +2858,27 @@
       <a class="recurso-btn" href="https://www.flow.cl/btn.php?token=bc67c8d8946d75131b353cc15457270266646f06" target="_blank" rel="noopener">Comprar Ahora →</a>
     </div>
 
+    <!-- HYROX ENGINE -->
+    <div class="recurso-card">
+      <div class="recurso-badge">🏆 Programa</div>
+      <div class="recurso-name">Hyrox Engine</div>
+      <div class="recurso-tagline">Entrena con propósito. Compite con preparación.</div>
+      <p class="recurso-desc">Un programa de 12 semanas para deportistas con experiencia previa que buscan prepararse para una competencia HYROX, Individual o Doubles. Fuerza, running, acondicionamiento y trabajo específico de las ocho estaciones. No se trata solo de entrenar más fuerte. Se trata de llegar mejor preparado a cada kilómetro y cada estación.</p>
+      <div class="recurso-divider"></div>
+      <ul class="recurso-includes">
+        <li>Plan completo de 12 semanas, con opción de 4 o 5 días por semana</li>
+        <li>Fuerza, zona media, running, ergómetros y estaciones específicas</li>
+        <li>Adaptaciones para Individual y Doubles</li>
+        <li>Semanas de descarga, evaluaciones y estrategia de carrera</li>
+        <li>Glosario técnico con instrucciones de cada ejercicio</li>
+      </ul>
+      <div class="recurso-price-row">
+        <div class="recurso-price">$30.000</div>
+        <div class="recurso-price-note">Pago único<br>Acceso inmediato</div>
+      </div>
+      <a class="recurso-btn" href="https://www.flow.cl/btn.php?token=obe3aa2f7919f7dc5e9c842ef7862d0ab7919fcb" target="_blank" rel="noopener">Comprar Ahora →</a>
+    </div>
+
   </div>
 </section>
 
@@ -2968,117 +3047,7 @@
   </div>
 </section>
 
-<footer>
-  <strong>#BEHAPPYSTAYFORTE</strong><br>
-  forteprograms · Santiago, Chile
-</footer>
-
-<script>
-  // Isotipo loaded via base64 inline — no fetch needed
-
-
-  function toggleV2(card) {
-    const isOpen = card.classList.contains('open');
-    document.querySelectorAll('.program-card-v2').forEach(c => c.classList.remove('open'));
-    if (!isOpen) card.classList.add('open');
-  }
-
-  function toggle(card) {
-    const isOpen = card.classList.contains('open');
-    // Close all
-    document.querySelectorAll('.program-card').forEach(c => c.classList.remove('open'));
-    // Toggle current
-    if (!isOpen) card.classList.add('open');
-  }
-
-  function toggleFaq(item) {
-    item.classList.toggle('open');
-  }
-
-  // Sticky nav
-  const nav = document.getElementById('sticky-nav');
-  const progressBar = document.getElementById('progress-bar');
-  const hero = document.querySelector('.hero');
-  
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const heroH = hero ? hero.offsetHeight : 200;
-    
-    // Show nav after hero
-    if (scrollY > heroH - 60) {
-      nav.classList.add('visible');
-    } else {
-      nav.classList.remove('visible');
-    }
-    
-    // Progress bar
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (scrollY / docH * 100) + '%';
-    
-    // Active nav link
-    const sections = [
-      { id: 'programs', el: document.getElementById('programs') },
-      { id: 'coach', el: document.getElementById('coach') },
-      { id: 'testimonials', el: document.getElementById('testimonials') },
-      { id: 'faq', el: document.getElementById('faq') },
-    ];
-    let current = '';
-    sections.forEach(s => {
-      if (s.el && s.el.getBoundingClientRect().top < 120) current = s.id;
-    });
-    document.querySelectorAll('.sticky-nav-links a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-    });
-  }, { passive: true });
-
-</script>
-
-
-<!-- FLOATING WA --><!-- FLOATING WA -->
-<a href="https://wa.me/56956445332" target="_blank" class="wa-float" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24" fill="white">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-  </svg>
-</a>
-
-
-
-<script>
-// ── SCROLL REVEAL ──
-const revealEls = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-revealEls.forEach(el => revealObs.observe(el));
-
-// ── ANIMATED COUNTERS ──
-function animateCounter(el) {
-  const target = parseInt(el.dataset.count);
-  const suffix = el.dataset.suffix || '';
-  const prefix = el.dataset.prefix || '';
-  const duration = 1800;
-  const start = performance.now();
-  function update(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = prefix + Math.round(eased * target) + suffix;
-    if (progress < 1) requestAnimationFrame(update);
-  }
-  requestAnimationFrame(update);
-}
-const counterObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting && !e.target.dataset.animated) {
-      e.target.dataset.animated = '1';
-      animateCounter(e.target);
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
-</script>
-
-
-<!-- RECURSOS DIGITALES -->
+<!-- FAQ -->
 <section class="faq-new-section" id="faq">
   <div class="faq-new-inner">
     <p class="section-label" style="text-align:center">Preguntas frecuentes</p>
@@ -3184,16 +3153,123 @@ document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
 </section>
 
 
+<footer>
+  <strong>#BEHAPPYSTAYFORTE</strong><br>
+  forteprograms · Santiago, Chile
+</footer>
+
+<script>
+  // Isotipo loaded via base64 inline — no fetch needed
+
+
+  function toggleV2(card) {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.program-card-v2').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+
+  function toggle(card) {
+    const isOpen = card.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.program-card').forEach(c => c.classList.remove('open'));
+    // Toggle current
+    if (!isOpen) card.classList.add('open');
+  }
+
+  function toggleFaq(item) {
+    item.classList.toggle('open');
+  }
+
+  // Sticky nav
+  const nav = document.getElementById('sticky-nav');
+  const progressBar = document.getElementById('progress-bar');
+  const hero = document.querySelector('.hero');
+  
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroH = hero ? hero.offsetHeight : 200;
+    
+    // Show nav after hero
+    if (scrollY > heroH - 60) {
+      nav.classList.add('visible');
+    } else {
+      nav.classList.remove('visible');
+    }
+    
+    // Progress bar
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollY / docH * 100) + '%';
+    
+    // Active nav link
+    const sections = [
+      { id: 'programs', el: document.getElementById('programs') },
+      { id: 'recursos', el: document.getElementById('recursos') },
+      { id: 'coach', el: document.getElementById('coach') },
+      { id: 'testimonials', el: document.getElementById('testimonials') },
+      { id: 'faq', el: document.getElementById('faq') },
+    ];
+    let current = '';
+    sections.forEach(s => {
+      if (s.el && s.el.getBoundingClientRect().top < 120) current = s.id;
+    });
+    document.querySelectorAll('.sticky-nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+
+</script>
+
+
+<!-- FLOATING WA --><!-- FLOATING WA -->
+<a href="https://wa.me/56956445332" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+  </svg>
+</a>
+
+
+
+<script>
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── ANIMATED COUNTERS ──
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function update(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = prefix + Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.animated) {
+      e.target.dataset.animated = '1';
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+</script>
+
+
+<!-- RECURSOS DIGITALES -->
+
+
+
 <!-- COACH SECTION -->
 
-<!-- MOBILE CTA BAR -->
-<div class="mobile-cta-bar" id="mobile-cta">
-  <div class="mobile-cta-left">
-    <div class="mobile-cta-label">Desde</div>
-    <div class="mobile-cta-price">$25.000 / mes</div>
-  </div>
-  <a class="mobile-cta-btn" href="#programs">Ver Programas</a>
-</div>
 
 
 <script>
@@ -3233,6 +3309,7 @@ function switchTab(btn, tabId) {
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById(tabId).classList.add('active');
+  document.getElementById(tabId).querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 }
 
 // TESTIMONIAL CAROUSEL
@@ -3306,6 +3383,26 @@ function switchTab(btn, tabId) {
 
   window.addEventListener('resize', () => goTo(current));
 })();
+
+// ── MENÚ DESPLEGABLE ──
+function toggleMenu(force) {
+  const panel = document.getElementById('menuPanel');
+  const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+  panel.classList.toggle('open', open);
+  document.getElementById('menuOverlay').classList.toggle('open', open);
+  const btn = document.getElementById('menuBtn');
+  btn.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open);
+  btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  panel.setAttribute('aria-hidden', !open);
+  document.body.classList.toggle('menu-open', open);
+}
+function menuTab(tabId) {
+  const btn = document.querySelector('.tab-btn[onclick*="' + tabId + '"]');
+  if (btn) switchTab(btn, tabId);
+  toggleMenu(false);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 </script>
 
 </body>
